@@ -5,25 +5,14 @@ stateVector = [7000; 0; 0; 0; 7.546; 0];
 mu = 398600.4418;
 day = 2 * 24 * 3600;
 
-data_method1 = integrate_two_body_45(stateVector, mu, day);
-data_method2 = integrate_two_body_113(stateVector, mu, day);
+data_method1 = integrate_two_body_45(stateVector, mu, day,60);
+data_method2 = integrate_two_body_113(stateVector, mu, day,60);
 
-% Angular momentum
-h1 = cross(data_method1.r, data_method1.v, 2);
-h2 = cross(data_method2.r, data_method2.v, 2);
+h1_mag = calculate_ang_momentum(data_method1.r,data_method1.v);
+h2_mag = calculate_ang_momentum(data_method2.r,data_method2.v);
 
-h1_mag = vecnorm(h1, 2, 2);
-h2_mag = vecnorm(h2, 2, 2);
-
-% Specific orbital energy
-v1_mag = vecnorm(data_method1.v, 2, 2);
-r1_mag = vecnorm(data_method1.r, 2, 2);
-
-v2_mag = vecnorm(data_method2.v, 2, 2);
-r2_mag = vecnorm(data_method2.r, 2, 2);
-
-e_sp1 = v1_mag.^2 / 2 - mu ./ r1_mag;
-e_sp2 = v2_mag.^2 / 2 - mu ./ r2_mag;
+e_sp1 = calculate_sp_energy(data_method1.r,data_method1.v,mu);
+e_sp2 = calculate_sp_energy(data_method2.r,data_method2.v,mu);
 
 % Plot angular momentum
 figure;
