@@ -14,6 +14,20 @@ stateVector = ephemData{1,:};
 mu          = 1.32712 * 10 ^ 11;
 predictedData = integrate_two_body_113(stateVector, mu, timeFrame, stepSize);
 
+fprintf('\n--- Day 1 Comparison ---\n');
+
+fprintf('Predicted position:\n');
+disp(predictedData.r(2,:));
+
+fprintf('Real position:\n');
+disp(ephemData{2,1:3});
+
+fprintf('Position difference (km):\n');
+disp(predictedData.r(2,:) - ephemData{2,1:3});
+
+fprintf('Position error magnitude: %.6f km\n', ...
+    norm(predictedData.r(2,:) - ephemData{2,1:3}));
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % (c) plot orbits
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -26,7 +40,7 @@ hold off;
 xlabel('X (km)');
 ylabel('Y (km)');
 zlabel('Z (km)');
-title('3D Orbital Trajectory Comparison');
+title('Earth Trajectory Comparison');
 legend('Predicted', 'Real');
 grid on;
 axis equal;
@@ -50,7 +64,7 @@ hold off;
 
 xlabel('Time (days)');
 ylabel('Specific Angular Momentum (km^2/s)');
-title('Angular Momentum Comparison');
+title('Earth Angular Momentum Comparison');
 legend('Predicted', 'Real');
 grid on;
 
@@ -64,7 +78,7 @@ hold off;
 
 xlabel('Time (days)');
 ylabel('Specific Orbital Energy (km^2/s^2)');
-title('Specific Orbital Energy Comparison');
+title('Earth Specific Orbital Energy Comparison');
 legend('Predicted', 'Real');
 grid on;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -97,5 +111,5 @@ figure;
 plot(predictedData.t / (24 * 3600), relativePositionError, 'k-', 'LineWidth', 1.5);
 xlabel('Time (days)');
 ylabel('Relative position error (%)');
-title('Propagated Trajectory Relative Error');
+title('Earth Propagated Trajectory Relative Error');
 grid on;

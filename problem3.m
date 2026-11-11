@@ -8,7 +8,7 @@ ephemData = reader_ephemeris('ISSEphem.txt');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % (b) take first state vector and propogate
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-stepSize = 10 * 60;
+stepSize = 1 * 60;
 timeFrame = (height(ephemData) - 1) * stepSize;
 stateVector = ephemData{1,:};
 mu = 398600.4418;

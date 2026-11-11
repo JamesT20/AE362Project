@@ -14,7 +14,9 @@ h2_mag = calculate_ang_momentum(data_method2.r,data_method2.v);
 e_sp1 = calculate_sp_energy(data_method1.r,data_method1.v,mu);
 e_sp2 = calculate_sp_energy(data_method2.r,data_method2.v,mu);
 
-% Plot angular momentum
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%(c/d) plot Angular momentum
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure;
 plot(data_method1.t, h1_mag, 'b-', 'LineWidth', 1.5);
 hold on;
@@ -27,7 +29,9 @@ title('Angular Momentum Comparison');
 legend('RK45', 'RK113');
 grid on;
 
-% Plot specific orbital energy
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%(c/d) plot orbital energy
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure;
 plot(data_method1.t, e_sp1, 'b-', 'LineWidth', 1.5);
 hold on;
@@ -40,7 +44,9 @@ title('Specific Orbital Energy Comparison');
 legend('RK45', 'RK113');
 grid on;
 
-% Plot 3D orbital trajectories
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%(c) plot of both over time
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure;
 plot3(data_method1.r(:,1), data_method1.r(:,2), data_method1.r(:,3),'b-', 'LineWidth', 1.5);
 hold on;
