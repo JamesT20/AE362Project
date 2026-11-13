@@ -11,8 +11,8 @@ earthStateVector = sunEphemData{1,:};
 ISSStateVector = ISSephemData{1,:};
 muSun = 1.32712 * 10 ^ 11;
 muEarth = 398600.4418;
-predictedEarthSunData = integrate_two_body_113(earthStateVector, muSun, timeFrame, stepSize);
-predictedISSData      = integrate_two_body_113(ISSStateVector, muEarth, timeFrame, stepSize);
+predictedEarthSunData = integrate_two_body(earthStateVector, muSun, timeFrame, stepSize);
+predictedISSData      = integrate_two_body(ISSStateVector, muEarth, timeFrame, stepSize);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % (a) Calculate SOI

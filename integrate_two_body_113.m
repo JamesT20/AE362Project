@@ -9,8 +9,7 @@ function [result] = integrate_two_body_113(stateVector,mu,duration,stepSize)
 
     ddt = @(t,y) [y(4:6); a(y(1:3))];
 
-    options = odeset('RelTol', 1e-8, 'AbsTol', 1e-10);
-    [t, states] = ode113(ddt, xlist, stateVector(:), options);
+    [t, states] = ode113(ddt, xlist, stateVector(:));
 
     result.t = t;
     result.r = states(:,1:3);

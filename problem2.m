@@ -12,7 +12,7 @@ stepSize = 24 * 3600;
 timeFrame = (height(ephemData) - 1) * stepSize;
 stateVector = ephemData{1,:};
 mu          = 1.32712 * 10 ^ 11;
-predictedData = integrate_two_body_113(stateVector, mu, timeFrame, stepSize);
+predictedData = integrate_two_body(stateVector, mu, timeFrame, stepSize);
 
 fprintf('\n--- Day 1 Comparison ---\n');
 

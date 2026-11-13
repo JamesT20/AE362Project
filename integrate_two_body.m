@@ -7,39 +7,41 @@ function [result] = integrate_two_body(stateVector,mu,duration,stepSize)
 
     xlist = 0:stepSize:duration;
 
-    % Initialize arrays
-    N = length(xlist);
+    ddt = @(t,y) [y(4:6); a(y(1:3))];
 
-    r = zeros(N,3);
-    v = zeros(N,3);
-    acc = zeros(N,3);
+    % Initialize state history
+    states = zeros(length(xlist),6);
 
     % Initial conditions
-    r(1,:) = stateVector(1:3);
-    v(1,:) = stateVector(4:6);
+    states(1,:) = stateVector(:)';
 
-    % Calculate initial acceleration
-    acc(1,:) = a(r(1,:));
+    % RK4 integration
+    for x = 2:length(xlist)
 
-    % Iterate through each time step
-    for x = 2:N
+        % Previous state
+        y = states(x-1,:)';
+        % Current time
+        t = xlist(x-1);
+        % Time step
+        h = xlist(x) - t;
 
-        % Previous step's values
-        r_prev = r(x-1,:);
-        v_prev = v(x-1,:);
+        % RK4 calculations
+        k1 = ddt(t,y);
+        k2 = ddt(t+h/2, y+h*k1/2);
+        k3 = ddt(t+h/2, y+h*k2/2);
+        k4 = ddt(t+h, y+h*k3);
 
-        % Calculate current values
-        acc(x,:) = a(r_prev);
+        % Calculate next state
+        y_new = y + (h/6)*(k1+2*k2+2*k3+k4);
 
-        v(x,:) = v_prev + acc(x,:) * stepSize;
-
-        r(x,:) = r_prev + v_prev * stepSize;
+        % Store state
+        states(x,:) = y_new';
 
     end
 
     % Output
     result.t = xlist(:);
-    result.r = r;
-    result.v = v;
+    result.r = states(:,1:3);
+    result.v = states(:,4:6);
 
 end

@@ -12,7 +12,7 @@ stepSize = 1 * 60;
 timeFrame = (height(ephemData) - 1) * stepSize;
 stateVector = ephemData{1,:};
 mu = 398600.4418;
-predictedData = integrate_two_body_113(stateVector, mu, timeFrame, stepSize);
+predictedData = integrate_two_body(stateVector, mu, timeFrame, stepSize);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % (c) plot orbits
