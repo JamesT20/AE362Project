@@ -75,7 +75,7 @@ plot(predictedEarthSunData.t, h_realitive, 'b-', 'LineWidth', 1.5);
 
 xlabel('Time (s)');
 ylabel('Specific Angular Momentum (km^2/s)');
-title('Angular Momentum Comparison');
+title('Angular Momentum');
 grid on;
 
 
@@ -84,5 +84,5 @@ figure;
 plot(predictedEarthSunData.t, e_sp_realitive, 'b-', 'LineWidth', 1.5);
 xlabel('Time (s)');
 ylabel('Specific Orbital Energy (km^2/s^2)');
-title('Specific Orbital Energy Comparison');
+title('Specific Orbital Energy');
 grid on;

@@ -18,7 +18,41 @@ e_sp2 = calculate_sp_energy(data_method2.r,data_method2.v,mu);
 e_sp3 = calculate_sp_energy(data_method3.r,data_method3.v,mu);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%(c/d) plot Angular momentum
+%(c/d) plot Angular momentum of custom method
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+figure;
+plot(data_method3.t, h3_mag, 'g-.', 'LineWidth', 1.5);
+
+xlabel('Time (s)');
+ylabel('Specific Angular Momentum (km^2/s)');
+title('Angular Momentum (Custom Method)');
+grid on;
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%(c/d) plot orbital energy of cusom method
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+figure;
+plot(data_method3.t, e_sp3, 'g-.', 'LineWidth', 1.5);
+
+xlabel('Time (s)');
+ylabel('Specific Orbital Energy (km^2/s^2)');
+title('Specific Orbital Energy (Custom Method)');
+grid on;
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%(c) Plot of custom method over time
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+figure;
+plot3(data_method3.r(:,1), data_method3.r(:,2), data_method3.r(:,3),'g-.', 'LineWidth', 1.5);
+
+xlabel('X (km)');
+ylabel('Y (km)');
+zlabel('Z (km)');
+title('3D Orbital Trajectory (Custom Method)');
+grid on;
+axis equal;
+view(3);
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%(c/d) plot Angular momentum of all methods
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure;
 plot(data_method1.t, h1_mag, 'b-', 'LineWidth', 1.5);
@@ -34,7 +68,7 @@ legend('RK45', 'RK113', 'Custom');
 grid on;
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%(c/d) plot orbital energy
+%(c/d) plot orbital energy of all methods
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure;
 plot(data_method1.t, e_sp1, 'b-', 'LineWidth', 1.5);

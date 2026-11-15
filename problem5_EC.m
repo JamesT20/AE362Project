@@ -52,4 +52,4 @@ hold on;
 geobasemap('satellite');
 
 title('ISS Ground Track Over 24 Hours');
-legend('ISS Ground Track', 'Starting Position');
+legend('ISS Ground Track');
