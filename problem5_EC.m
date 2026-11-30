@@ -8,6 +8,13 @@ close all;
 ephemData = reader_ephemeris('ISSEphem.txt');
 issPosition = [ephemData.X,ephemData.Y,ephemData.Z];
 
+% Convert ecliptic to equatorial coordinates
+% Rotation matrix for ecliptic to equatorial conversion
+epsilon = deg2rad(23.43928);
+R = [1, 0, 0;
+     0, cos(epsilon), -sin(epsilon);
+     0, sin(epsilon),  cos(epsilon)];
+issPosition = (R * issPosition')';
 % Earth's sidereal rotation rate (rad/s)
 omega = 7.2921159e-5;
 
